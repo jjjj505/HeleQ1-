@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q1员工生日会满意度报告</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "幼圆", sans-serif; /* 更活泼的字体 */
+        }
+        body {
+            background: linear-gradient(180deg, #ffd591 0%, #fff0d1 100%); /* 淡橙色渐变背景 */
+            min-height: 100vh;
+            padding: 20px;
+            /* 生日氛围背景点缀（适配橙色系） */
+            background-image: 
+                radial-gradient(#fff 2px, transparent 2px),
+                radial-gradient(#fff5e0 3px, transparent 3px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            background-opacity: 0.2;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px; /* 更圆润的边角 */
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(249, 183, 104, 0.4); /* 橙色系阴影 */
+            border: 2px solid #f9b768; /* 淡橙色边框 */
+            position: relative;
+        }
+        /* 生日装饰小元素 - 角落气球 */
+        .container::before {
+            content: "🎈";
+            font-size: 30px;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            opacity: 0.8;
+        }
+        .container::after {
+            content: "🎂";
+            font-size: 26px;
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            opacity: 0.8;
+        }
+        .header {
+            background: linear-gradient(90deg, #f99e4c 0%, #f9b768 100%); /* 橙色系头部渐变 */
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+            position: relative;
+        }
+        /* 生日装饰 - 蜡烛小图标 */
+        .header::after {
+            content: "🕯️";
+            font-size: 20px;
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+        }
+        .header .title {
+            font-size: 32px; /* 更大更醒目 */
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 轻微文字阴影 */
+        }
+        .header .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+            font-style: italic; /* 轻微斜体更活泼 */
+        }
+        .score-section {
+            padding: 30px 20px;
+            text-align: center;
+            background: #fff9ed; /* 淡橙色系浅背景 */
+            border-bottom: 1px dashed #f9b768; /* 橙色虚线分隔 */
+        }
+        .score-label {
+            font-size: 20px;
+            color: #e88c30; /* 橙棕色文字 */
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .score-label::before, .score-label::after {
+            content: "🎀";
+            font-size: 18px;
+        }
+        .score {
+            font-size: 42px; /* 缩小一号，保持一行展示 */
+            font-weight: bold;
+            color: #e88c30; /* 橙棕色评分 */
+            line-height: 1;
+            text-shadow: 0 3px 6px rgba(232, 140, 48, 0.2);
+        }
+        .survey-count {
+            font-size: 15px;
+            color: #999;
+            margin-top: 15px;
+            line-height: 1.5;
+            background: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block; /* 包裹文字更精致 */
+        }
+        /* 新增：活动形式统计表格样式 */
+        .table-section {
+            padding: 25px 20px;
+            background: #fff;
+            border-bottom: 1px dashed #f9b768;
+        }
+        .table-title {
+            text-align: center;
+            font-size: 22px;
+            color: #e88c30;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff9ed;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .stats-table th, .stats-table td {
+            padding: 12px 8px;
+            text-align: center;
+            border-bottom: 1px solid #ffe0b2;
+            font-size: 14px;
+        }
+        .stats-table th {
+            background: linear-gradient(90deg, #f99e4c 0%, #f9b768 100%);
+            color: white;
+            font-weight: bold;
+        }
+        .stats-table td {
+            color: #666;
+        }
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+        .stats-table tr:hover {
+            background: #fff5e0;
+        }
+        .positive-section {
+            padding: 25px 20px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #e88c30; /* 橙棕色标题 */
+            margin-bottom: 20px;
+            gap: 10px;
+            font-weight: bold;
+        }
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+        .tag {
+            background: linear-gradient(90deg, #fff5e0 0%, #fff9ed 100%); /* 橙色系标签渐变 */
+            color: #e88c30; /* 橙棕色标签文字 */
+            padding: 10px 20px;
+            border-radius: 30px; /* 更圆润的标签 */
+            font-size: 16px;
+            border: 1px solid #f9b768; /* 橙色标签边框 */
+            box-shadow: 0 2px 6px rgba(249, 183, 104, 0.2);
+            /* 鼠标悬浮效果更生动 */
+            transition: all 0.2s ease;
+        }
+        .tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(232, 140, 48, 0.3);
+        }
+        .suggestion-section {
+            padding: 25px 20px;
+            background: #fff9ed; /* 淡橙色系浅背景 */
+            border-top: 1px dashed #f9b768; /* 橙色虚线分隔 */
+        }
+        .suggestion-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(232, 140, 48, 0.1);
+            border-left: 4px solid #e88c30; /* 橙色左侧边框 */
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e88c30; /* 橙棕色卡片标题 */
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-desc {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            text-align: justify; /* 文字两端对齐更整洁 */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="title">🎂 2026年Q1员工生日会 🎂</div>
+            <div class="subtitle">你的生日，你决定！</div>
+        </div>
+
+        <!-- 整体体验感评价模块 -->
+        <div class="score-section">
+            <div class="score-label">整体体验感评价</div>
+            <div class="score">“超满意，快乐值拉满🎉”</div>
+            <div class="survey-count">
+                有2.4%的伙伴有其他建议
+            </div>
+        </div>
+
+        <!-- 新增：活动形式统计表格模块 -->
+        <div class="table-section">
+            <div class="table-title">🎁 Q1生日会形式偏好统计</div>
+            <table class="stats-table">
+                <thead>
+                    <tr>
+                        <th>活动形式</th>
+                        <th>选择人数</th>
+                        <th>占比</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>50元购物卡 + 零食小吃</td>
+                        <td>27人</td>
+                        <td>44.26%</td>
+                    </tr>
+                    <tr>
+                        <td>50元购物卡 + 吃蛋糕</td>
+                        <td>17人</td>
+                        <td>27.87%</td>
+                    </tr>
+                    <tr>
+                        <td>直接发放50元购物卡 + 贺卡</td>
+                        <td>14人</td>
+                        <td>22.95%</td>
+                    </tr>
+                    <tr>
+                        <td>会议室组织游戏+礼品</td>
+                        <td>1人</td>
+                        <td>1.64%</td>
+                    </tr>
+                    <tr>
+                        <td>外出看电影</td>
+                        <td>1人</td>
+                        <td>1.64%</td>
+                    </tr>
+                    <tr>
+                        <td>其他</td>
+                        <td>1人</td>
+                        <td>1.64%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 员工真实正向反馈模块 -->
+        <div class="positive-section">
+            <div class="section-title">
+                ❤️ 员工真实正向反馈 💖
+            </div>
+            <div class="tag-container">
+                <span class="tag">心满意足</span>
+                <span class="tag">辛苦啦</span>
+                <span class="tag">人未到祝福却到</span>
+                <span class="tag">不是生日的我慕了😭</span>
+                <span class="tag">下个季度我也要有这个待遇</span>
+                <span class="tag">仪式感直接拉满✨</span>
+                <span class="tag">创意拉满</span>
+                <span class="tag">感谢公司关怀×10086</span>
+            </div>
+        </div>
+
+        <!-- 其他建议模块 -->
+        <div class="suggestion-section">
+            <div class="section-title">
+                💡 其他建议 💡
+            </div>
+            <div class="suggestion-card">
+                <div class="card-title">
+                    🎯 其他建议
+                </div>
+                <div class="card-desc">
+                    希望公司越来越好，争取能发200元购物卡
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
